@@ -1,0 +1,163 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Smart Food Waste Prevention Assistant – Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-5",
+      "summary": "Build mobile-first food item entry form with instant freshness feedback",
+      "acceptanceCriteria": [
+        "All form fields are present and validated before submission.",
+        "After submission, the freshness score (0–100) and recommendation badge are shown inline.",
+        "The form is optimized for mobile screen sizes."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AddFoodItemForm.tsx",
+          "operation": "create",
+          "description": "Create a mobile-optimized form component with fields for item name (text input), purchase date (date picker using shadcn/ui Calendar), storage type (Select dropdown: Fridge, Freezer, Pantry, Counter), quantity (number input), unit (Select dropdown: kg, g, liter, ml, piece), and price per unit (number input for INR). On successful submission, display the returned freshness score as a numeric badge and the recommendation text (Cook Now/Store Safely/Donate-Discard) with appropriate color coding. Use Tailwind responsive classes for mobile-first layout. Call backend.addFoodItem and handle the response to show immediate feedback."
+        },
+        {
+          "path": "frontend/src/hooks/useAddFoodItem.ts",
+          "operation": "create",
+          "description": "Create a custom hook using useMutation from @tanstack/react-query to call backend.addFoodItem. Accept parameters matching the backend signature (itemName, purchaseDate as Time/bigint, storageType enum, quantity as bigint, unit enum, pricePerUnit as number). On success, invalidate the 'foodItems' query to refresh the inventory list. Return mutation state (isLoading, error, mutate function)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build food inventory dashboard with color-coded freshness indicators and action buttons",
+      "acceptanceCriteria": [
+        "All stored food items are listed with freshness score bars and recommendation labels.",
+        "Color coding reflects freshness level correctly.",
+        "Action buttons trigger backend updates and refresh the list."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/FoodInventoryDashboard.tsx",
+          "operation": "create",
+          "description": "Create a dashboard component that fetches and displays all food items using the useFoodItems hook. For each item, render a card showing item name, purchase date, storage type, quantity with unit, and a horizontal progress bar representing freshness score with color coding: green (≥70), yellow (40-69), red (<40). Display the recommendation label (Cook Now/Store Safely/Donate-Discard) prominently. Include three action buttons per item: 'Mark as Cooked', 'Mark as Donated', and 'Delete'. Wire buttons to respective hooks (useMarkAsDonatedOrCooked for the first two, useDeleteFoodItem for delete). Use card-based layout with mobile-first responsive grid."
+        },
+        {
+          "path": "frontend/src/hooks/useFoodItems.ts",
+          "operation": "create",
+          "description": "Create a custom hook using useQuery from @tanstack/react-query to fetch food items via backend.getFoodItems(). Return the query result with queryKey ['foodItems']. Enable only when actor is available and user is authenticated."
+        },
+        {
+          "path": "frontend/src/hooks/useMarkAsDonatedOrCooked.ts",
+          "operation": "create",
+          "description": "Create a custom hook using useMutation to call backend.markAsDonatedOrCooked(itemId: bigint, isDonated: boolean). On success, invalidate both 'foodItems' and 'wasteReductionStats' queries to refresh inventory and impact data. Return mutation state."
+        },
+        {
+          "path": "frontend/src/hooks/useDeleteFoodItem.ts",
+          "operation": "create",
+          "description": "Create a custom hook using useMutation to call backend.deleteFoodItem(id: bigint). On success, invalidate the 'foodItems' query. Return mutation state."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Build NGO Connect screen with contact capabilities and donation encouragement",
+      "acceptanceCriteria": [
+        "All NGO cards display name, locality, accepted food types, and contact info.",
+        "Tapping 'Contact' initiates a phone call via tel: link.",
+        "A donation encouragement message is prominently displayed."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/NGOConnectScreen.tsx",
+          "operation": "create",
+          "description": "Create a screen component that displays a prominent header banner encouraging food donation (wire the generated image frontend/public/assets/generated/ngo-banner.dim_800x200.png as the banner background or decorative element). Below the banner, fetch NGOs using useNGOs hook and display each in a card layout showing NGO name, area/locality in Chennai, accepted food types (as a comma-separated list or pills), and contact info. Include a 'Contact' button that wraps the contact info in a tel: link (<a href={`tel:${ngo.contactInfo}`}>). Use mobile-first card grid layout with earthy green accent colors."
+        },
+        {
+          "path": "frontend/src/hooks/useNGOs.ts",
+          "operation": "create",
+          "description": "Create a custom hook using useQuery to fetch NGOs via backend.getNGOs(). Return the query result with queryKey ['ngos']. Enable when actor is available."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Build Waste Reduction Impact dashboard with cumulative stats and environmental messaging",
+      "acceptanceCriteria": [
+        "Counters show correct cumulative food saved count and INR savings.",
+        "Motivational environmental impact messages are displayed alongside the stats.",
+        "Data refreshes when the screen is visited."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/WasteReductionImpactScreen.tsx",
+          "operation": "create",
+          "description": "Create a screen component that fetches waste reduction stats using useWasteReductionStats hook. Display two large, visually prominent counters: total food items saved (as a number) and total money saved in INR (formatted with '₹' symbol and two decimal places). Below the counters, show motivational messaging tied to environmental impact, such as estimated CO2 equivalent avoided (calculate as items saved × 2.5 kg CO2 per item) and meals equivalent (items saved × 1 meal per item). Use card-based layout with earthy green and amber accent colors, large typography for numbers, and subtle leaf iconography."
+        },
+        {
+          "path": "frontend/src/hooks/useWasteReductionStats.ts",
+          "operation": "create",
+          "description": "Create a custom hook using useQuery to fetch waste reduction stats via backend.getWasteReductionStats(). Return the query result with queryKey ['wasteReductionStats']. Enable when actor is available and user is authenticated."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Implement bottom navigation bar for smooth mobile navigation",
+      "acceptanceCriteria": [
+        "All four tabs are accessible from the bottom navigation bar.",
+        "Active tab is visually highlighted.",
+        "Navigation transitions are smooth on mobile."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BottomNavigation.tsx",
+          "operation": "create",
+          "description": "Create a bottom navigation bar component with four tabs: Home/Inventory (navigates to FoodInventoryDashboard), Add Food Item (navigates to AddFoodItemForm screen), NGO Connect (navigates to NGOConnectScreen), and My Impact (navigates to WasteReductionImpactScreen). Use react-router-dom Link or NavLink for navigation. Highlight the active tab using NavLink's isActive prop with distinct background color (earthy green) and icon color. Position fixed at bottom of viewport for mobile. Use icons (home, plus, users, chart) alongside or instead of text labels for compact mobile layout."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Update App.tsx to set up React Router with Routes for the four main screens: FoodInventoryDashboard (path '/'), AddFoodItemForm screen wrapper (path '/add'), NGOConnectScreen (path '/ngo-connect'), and WasteReductionImpactScreen (path '/impact'). Render BottomNavigation component outside the Routes so it appears on all screens. Wrap the app content in a layout that provides padding-bottom to prevent content from being hidden behind the fixed bottom nav. Ensure authentication guard is applied: if user is not authenticated, show a login prompt instead of the main app screens. Use the authorization component to check authentication status via useInternetIdentity hook."
+        },
+        {
+          "path": "frontend/src/screens/AddFoodItemScreen.tsx",
+          "operation": "create",
+          "description": "Create a screen wrapper component that renders the AddFoodItemForm component with appropriate page-level styling (padding, max-width for readability on larger screens, centered layout). Include a page title 'Add Food Item' at the top."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Apply cohesive earthy sustainability-focused visual theme across entire app",
+      "acceptanceCriteria": [
+        "Consistent color palette (earthy greens and warm amber) is applied throughout all screens.",
+        "Typography is clean and legible on small mobile screens.",
+        "All screens use a consistent card-based layout with nature-inspired design touches."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles to define CSS custom properties for the earthy green and warm amber color palette (e.g., --color-primary-green: #4A7C59, --color-accent-amber: #D4A056, --color-bg-light: #F9FAFB, --color-success-green: #34D399, --color-warning-yellow: #FBBF24, --color-danger-red: #EF4444). Apply clean sans-serif typography (use system font stack or import a web font like Inter or Roboto). Set base styles for mobile-first responsive design with appropriate font sizes and line heights for small screens. Add subtle leaf/nature background patterns or decorative elements using CSS or SVG."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme to include custom colors matching the earthy sustainability palette: primary green shades, accent amber shades, and semantic colors (success green, warning yellow, danger red). Configure default font family to use clean sans-serif (e.g., ['Inter', 'system-ui', 'sans-serif']). Add custom spacing and border-radius values that support card-based layouts. Ensure mobile-first breakpoints are configured appropriately."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a Layout component that wraps all screen content and provides consistent padding, max-width constraints for readability on larger screens, and integrates the generated app logo (frontend/public/assets/generated/smart-food-logo.dim_256x256.png) in a header or top-left position. Apply background color using the defined color palette. This layout should be used as a wrapper in App.tsx around the Routes. Include space for BottomNavigation at the bottom."
+        },
+        {
+          "path": "frontend/src/components/HeroBanner.tsx",
+          "operation": "create",
+          "description": "Create a HeroBanner component that displays the generated hero banner image (frontend/public/assets/generated/hero-banner.dim_1200x400.png) at the top of the FoodInventoryDashboard (Home screen). Use responsive image sizing and ensure it fits mobile screens. Overlay or position text on the banner encouraging sustainable food management. Apply earthy color accents and ensure legibility."
+        },
+        {
+          "path": "frontend/src/components/FoodInventoryDashboard.tsx",
+          "operation": "modify",
+          "description": "Integrate the HeroBanner component at the top of the FoodInventoryDashboard. Ensure the banner is displayed above the list of food items. Apply card-based layout styling with consistent spacing and border-radius. Use the defined color palette for progress bars and recommendation badges."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-mobile-first-food-item-entry-form-in-the-frontend-with-fields-item-name-purchase-date-date-picker-storage-type-dropdown-fridge-freezer-pantry-counter-quantity-and-unit-on-submission-call-the-backend-to-save-the-item-and-display-the-returned-freshness-score-and-recommendation-badge-immediately",
+      "featureTitle": "Build a mobile-first food item entry form in the frontend with fields: item name, purchase date (date picker), storage type (dropdown: Fridge, Freezer, Pantry, Counter), quantity, and unit. On submission, call the backend to save the item and display the returned freshness score and recommendation badge immediately.",
+      "files": [
+        "frontend/src/components/AddFoodItemForm.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-food-inventory-dashboard-screen-in-the-frontend-that-lists-all-the-user-s-food-items-with-their-freshness-score-displayed-as-a-color-coded-progress-bar-green-70-yellow-40-69-red-40-and-the-recommendation-label-include-action-buttons-on-each-item-mark-as-cooked-mark-as-donated-and-delete",
+      "featureTitle": "Build a food inventory dashboard screen in the frontend that lists all the user's food items with their freshness score displayed as a color-coded progress bar (green ≥ 70, yellow 40–69, red < 40) and the recommendation label. Include action buttons on each item: 'Mark as Cooked', 'Mark as Donated', and 'Delete'.",
+      "files": [
+        "frontend/src/components/FoodInventoryDashboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-an-ngo-connect-screen-in-the-frontend-that-fetches-and-displays-all-ngo-entries-in-a-card-layout-showing-name-locality-in-chennai-accepted-food-types-and-contact-details-include-a-contact-button-that-triggers-a-tel-link-add-a-header-banner-encouraging-food-donation",
+      "featureTitle": "Build an NGO Connect screen in the frontend that fetches and displays all NGO entries in a card layout showing name, locality in Chennai, accepted food types, and contact details. Include a 'Contact' button that triggers a tel: link. Add a header banner encouraging food donation.",
+      "files": [
+        "frontend/src/components/NGOConnectScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-waste-reduction-impact-dashboard-screen-in-the-frontend-display-the-user-s-cumulative-stats-with-large-visually-prominent-counters-total-food-items-saved-and-total-money-saved-in-inr-include-motivational-messaging-tied-to-environmental-impact-e-g-co2-equivalent-avoided-meals-equivalent-fetch-data-from-the-backend-impact-tracking-endpoint",
+      "featureTitle": "Build a Waste Reduction Impact dashboard screen in the frontend. Display the user's cumulative stats with large, visually prominent counters: total food items saved and total money saved (in INR). Include motivational messaging tied to environmental impact (e.g., CO2 equivalent avoided, meals equivalent). Fetch data from the backend impact tracking endpoint.",
+      "files": [
+        "frontend/src/components/WasteReductionImpactScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-bottom-navigation-bar-in-the-frontend-with-four-tabs-home-inventory-add-food-item-ngo-connect-and-my-impact-ensure-smooth-navigation-between-all-screens-with-active-tab-highlighting",
+      "featureTitle": "Implement a bottom navigation bar in the frontend with four tabs: Home/Inventory, Add Food Item, NGO Connect, and My Impact. Ensure smooth navigation between all screens with active tab highlighting.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/BottomNavigation.tsx",
+        "frontend/src/screens/AddFoodItemScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-cohesive-visual-theme-across-the-entire-app-earthy-greens-and-warm-amber-tones-reflecting-sustainability-and-freshness-clean-sans-serif-typography-card-based-layouts-subtle-leaf-nature-iconography-and-a-mobile-first-responsive-design-optimized-for-urban-chennai-users-the-design-should-feel-approachable-community-oriented-and-environmentally-conscious",
+      "featureTitle": "Apply a cohesive visual theme across the entire app: earthy greens and warm amber tones reflecting sustainability and freshness, clean sans-serif typography, card-based layouts, subtle leaf/nature iconography, and a mobile-first responsive design optimized for urban Chennai users. The design should feel approachable, community-oriented, and environmentally conscious.",
+      "files": [
+        "frontend/src/components/FoodInventoryDashboard.tsx",
+        "frontend/src/components/HeroBanner.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

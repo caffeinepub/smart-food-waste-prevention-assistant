@@ -1,0 +1,15 @@
+{
+  "frontend/src/index.css": "Global styles with earthy green and warm amber OKLCH color system, Plus Jakarta Sans and Nunito fonts, freshness bar utility classes, gradient utilities, and leaf pattern background.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with custom forest green and amber color palettes, Plus Jakarta Sans/Nunito font families, enhanced border-radius and shadow tokens for card-based mobile-first design.",
+  "frontend/src/hooks/useQueries.ts": "All React Query hooks for the app — user profile (get/save), food items (list/add/mark/delete), NGOs (list), and waste reduction stats — with proper query key invalidation.",
+  "frontend/src/App.tsx": "Main app entry with TanStack Router setup (4 routes), authentication guard showing LoginScreen for unauthenticated users, profile setup modal trigger, and layout with BottomNavigation.",
+  "frontend/src/components/LoginScreen.tsx": "Full-screen login page with hero gradient, feature highlights (freshness tracking, NGO connect, impact, security), and Internet Identity login button.",
+  "frontend/src/components/ProfileSetupModal.tsx": "Modal dialog for first-time users to enter their name and optional email, using the saveCallerUserProfile mutation.",
+  "frontend/src/components/BottomNavigation.tsx": "Fixed bottom navigation bar with 4 tabs (Inventory, Add Food, NGOs, My Impact), active tab highlighting, and a prominent Add button.",
+  "frontend/src/components/HeroBanner.tsx": "Hero banner component with background image, gradient overlay, and personalized greeting for the inventory dashboard header.",
+  "frontend/src/components/FoodInventoryDashboard.tsx": "Main inventory screen with hero banner, filter tabs (all/fresh/warn/critical), food item cards with freshness progress bars, action buttons (cooked/donate/delete), and summary stats bar.",
+  "frontend/src/screens/AddFoodItemScreen.tsx": "Screen wrapper for the add food form with a sticky header and back navigation link.",
+  "frontend/src/components/AddFoodItemForm.tsx": "Mobile-optimized form for adding food items with all required fields (name, date picker, storage type, quantity, unit, price), inline success feedback with freshness score display.",
+  "frontend/src/components/NGOConnectScreen.tsx": "NGO connect screen with banner image, donation encouragement card, and list of Chennai NGO cards showing name, area, accepted food types, and contact/email buttons.",
+  "frontend/src/components/WasteReductionImpactScreen.tsx": "Impact dashboard with items saved and money saved counters, environmental metrics (CO₂, meals, water), motivational messaging, and Chennai food waste context card."
+}

@@ -1,0 +1,215 @@
+{
+  "kind": "build_request",
+  "title": "Smart Food Waste Prevention Assistant – Initial Build",
+  "projectName": "Smart Food Waste Assistant",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend data model and actor to store food items with fields: item name, purchase date, storage type (fridge, freezer, pantry, counter), quantity, and unit. Expose functions to add, retrieve, update, and delete food items per user (identified by principal).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "let users enter food items, purchase date, storage type, and quantity"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A food item can be created with all required fields via a backend call.",
+        "Food items are stored per user principal.",
+        "Items can be retrieved, updated, and deleted."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement AI-based freshness score calculation logic in the backend. Based on item name, purchase date, storage type, and typical shelf-life rules (hardcoded per food category), compute a freshness score (0–100) and a recommendation: 'Cook Now', 'Store Safely', or 'Donate/Discard'. Return these as part of the food item response.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "calculate a freshness score and recommend whether to cook, store, or donate the food",
+          "AI-based decision logic"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each food item has a computed freshness score between 0 and 100.",
+        "Each item returns one of three recommendations: Cook Now, Store Safely, or Donate/Discard.",
+        "Score degrades appropriately as days since purchase increase relative to storage type and food category."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create a backend data store for nearby NGOs in Chennai. Seed at least 5 fictional NGO entries with name, area/locality in Chennai, contact info, and accepted food types. Expose a query function to list all NGOs.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "connects users with nearby NGOs for food sharing"
+        ]
+      },
+      "acceptanceCriteria": [
+        "At least 5 NGO entries are available in the system.",
+        "NGO entries include name, locality, contact, and accepted food types.",
+        "A frontend call can retrieve the full list of NGOs."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Track waste reduction impact per user in the backend. When a user marks food as 'Donated' or 'Cooked' (acted upon), record the quantity and estimated monetary value saved (use a simple per-unit price lookup by food category). Expose a function to retrieve cumulative stats: total food items saved, total estimated money saved (in INR).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "waste reduction impact (food saved, money saved)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Marking an item as acted upon records the saved food and INR value.",
+        "A backend query returns the user's cumulative food saved count and money saved in INR.",
+        "Values increase correctly as more items are acted upon."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build a mobile-first food item entry form in the frontend with fields: item name, purchase date (date picker), storage type (dropdown: Fridge, Freezer, Pantry, Counter), quantity, and unit. On submission, call the backend to save the item and display the returned freshness score and recommendation badge immediately.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "let users enter food items, purchase date, storage type, and quantity"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All form fields are present and validated before submission.",
+        "After submission, the freshness score (0–100) and recommendation badge are shown inline.",
+        "The form is optimized for mobile screen sizes."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build a food inventory dashboard screen in the frontend that lists all the user's food items with their freshness score displayed as a color-coded progress bar (green ≥ 70, yellow 40–69, red < 40) and the recommendation label. Include action buttons on each item: 'Mark as Cooked', 'Mark as Donated', and 'Delete'.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "calculate a freshness score and recommend whether to cook, store, or donate"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All stored food items are listed with freshness score bars and recommendation labels.",
+        "Color coding reflects freshness level correctly.",
+        "Action buttons trigger backend updates and refresh the list."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Build an NGO Connect screen in the frontend that fetches and displays all NGO entries in a card layout showing name, locality in Chennai, accepted food types, and contact details. Include a 'Contact' button that triggers a tel: link. Add a header banner encouraging food donation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "connects users with nearby NGOs for food sharing"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All NGO cards display name, locality, accepted food types, and contact info.",
+        "Tapping 'Contact' initiates a phone call via tel: link.",
+        "A donation encouragement message is prominently displayed."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Build a Waste Reduction Impact dashboard screen in the frontend. Display the user's cumulative stats with large, visually prominent counters: total food items saved and total money saved (in INR). Include motivational messaging tied to environmental impact (e.g., CO2 equivalent avoided, meals equivalent). Fetch data from the backend impact tracking endpoint.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "waste reduction impact (food saved, money saved)",
+          "sustainability, community support"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Counters show correct cumulative food saved count and INR savings.",
+        "Motivational environmental impact messages are displayed alongside the stats.",
+        "Data refreshes when the screen is visited."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Implement a bottom navigation bar in the frontend with four tabs: Home/Inventory, Add Food Item, NGO Connect, and My Impact. Ensure smooth navigation between all screens with active tab highlighting.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "simple, user-friendly interface"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All four tabs are accessible from the bottom navigation bar.",
+        "Active tab is visually highlighted.",
+        "Navigation transitions are smooth on mobile."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Apply a cohesive visual theme across the entire app: earthy greens and warm amber tones reflecting sustainability and freshness, clean sans-serif typography, card-based layouts, subtle leaf/nature iconography, and a mobile-first responsive design optimized for urban Chennai users. The design should feel approachable, community-oriented, and environmentally conscious.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-6"
+        ],
+        "quotes": [
+          "simple, user-friendly interface",
+          "sustainability, community support"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Consistent color palette (earthy greens and warm amber) is applied throughout all screens.",
+        "Typography is clean and legible on small mobile screens.",
+        "All screens use a consistent card-based layout with nature-inspired design touches."
+      ]
+    }
+  ],
+  "constraints": [
+    "All logic must reside in a single Motoko backend actor.",
+    "No external AI or LLM APIs — freshness scoring must use rule-based logic (shelf-life lookup tables) implemented in Motoko.",
+    "No maps or GPS/geolocation — NGO locality is displayed as text only.",
+    "No real-time features or WebSockets.",
+    "All monetary values must be displayed in INR."
+  ],
+  "nonGoals": [
+    "Real GPS-based NGO proximity detection.",
+    "Integration with external AI or machine learning services.",
+    "User authentication via Internet Identity (no login required for this build).",
+    "Payment or donation transaction processing.",
+    "Push notifications or reminders.",
+    "Multi-language support (English only for this build)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "App logo with a leaf cradling a bowl of food, earthy green and amber tones on a white background (smart-food-logo.dim_256x256.png)",
+      "Hero banner illustration of a happy urban household kitchen with fresh vegetables and sustainable living elements in a warm, flat-design style (hero-banner.dim_1200x400.png)",
+      "Decorative NGO connect screen banner with illustrated hands sharing food items, warm community-oriented flat art style (ngo-banner.dim_800x200.png)"
+    ],
+    "edits": []
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "A socially responsible mobile app called Smart Food Waste Prevention Assistant for urban households in Chennai. Uses AI-based decision logic to help reduce food waste. Users can enter food items, purchase date, storage type, and quantity to get freshness scores and recommendations (cook, store, or donate). Includes NGO connection for food sharing, waste reduction impact tracking (food saved, money saved), and a user-friendly interface focused on sustainability and community support.",
+  "architectural_notes": [
+    "Target users: urban households in Chennai; focus on sustainability, community support, and practical decision-making.",
+    "Mobile app with simple, user-friendly interface."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- App logo with a leaf cradling a bowl of food, earthy green and amber tones on a white background (smart-food-logo.dim_256x256.png)\n- Hero banner illustration of a happy urban household kitchen with fresh vegetables and sustainable living elements in a warm, flat-design style (hero-banner.dim_1200x400.png)\n- Decorative NGO connect screen banner with illustrated hands sharing food items, warm community-oriented flat art style (ngo-banner.dim_800x200.png)",
+  "existing_features": [
+    {
+      "id": "feature-build-a-mobile-first-food-item-entry-form-in-the-frontend-with-fields-item-name-purchase-date-date-picker-storage-type-dropdown-fridge-freezer-pantry-counter-quantity-and-unit-on-submission-call-the-backend-to-save-the-item-and-display-the-returned-freshness-score-and-recommendation-badge-immediately",
+      "title": "Build a mobile-first food item entry form in the frontend with fields: item name, purchase date (date picker), storage type (dropdown: Fridge, Freezer, Pantry, Counter), quantity, and unit. On submission, call the backend to save the item and display the returned freshness score and recommendation badge immediately.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-food-inventory-dashboard-screen-in-the-frontend-that-lists-all-the-user-s-food-items-with-their-freshness-score-displayed-as-a-color-coded-progress-bar-green-70-yellow-40-69-red-40-and-the-recommendation-label-include-action-buttons-on-each-item-mark-as-cooked-mark-as-donated-and-delete",
+      "title": "Build a food inventory dashboard screen in the frontend that lists all the user's food items with their freshness score displayed as a color-coded progress bar (green ≥ 70, yellow 40–69, red < 40) and the recommendation label. Include action buttons on each item: 'Mark as Cooked', 'Mark as Donated', and 'Delete'.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-an-ngo-connect-screen-in-the-frontend-that-fetches-and-displays-all-ngo-entries-in-a-card-layout-showing-name-locality-in-chennai-accepted-food-types-and-contact-details-include-a-contact-button-that-triggers-a-tel-link-add-a-header-banner-encouraging-food-donation",
+      "title": "Build an NGO Connect screen in the frontend that fetches and displays all NGO entries in a card layout showing name, locality in Chennai, accepted food types, and contact details. Include a 'Contact' button that triggers a tel: link. Add a header banner encouraging food donation.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-waste-reduction-impact-dashboard-screen-in-the-frontend-display-the-user-s-cumulative-stats-with-large-visually-prominent-counters-total-food-items-saved-and-total-money-saved-in-inr-include-motivational-messaging-tied-to-environmental-impact-e-g-co2-equivalent-avoided-meals-equivalent-fetch-data-from-the-backend-impact-tracking-endpoint",
+      "title": "Build a Waste Reduction Impact dashboard screen in the frontend. Display the user's cumulative stats with large, visually prominent counters: total food items saved and total money saved (in INR). Include motivational messaging tied to environmental impact (e.g., CO2 equivalent avoided, meals equivalent). Fetch data from the backend impact tracking endpoint.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-bottom-navigation-bar-in-the-frontend-with-four-tabs-home-inventory-add-food-item-ngo-connect-and-my-impact-ensure-smooth-navigation-between-all-screens-with-active-tab-highlighting",
+      "title": "Implement a bottom navigation bar in the frontend with four tabs: Home/Inventory, Add Food Item, NGO Connect, and My Impact. Ensure smooth navigation between all screens with active tab highlighting.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-visual-theme-across-the-entire-app-earthy-greens-and-warm-amber-tones-reflecting-sustainability-and-freshness-clean-sans-serif-typography-card-based-layouts-subtle-leaf-nature-iconography-and-a-mobile-first-responsive-design-optimized-for-urban-chennai-users-the-design-should-feel-approachable-community-oriented-and-environmentally-conscious",
+      "title": "Apply a cohesive visual theme across the entire app: earthy greens and warm amber tones reflecting sustainability and freshness, clean sans-serif typography, card-based layouts, subtle leaf/nature iconography, and a mobile-first responsive design optimized for urban Chennai users. The design should feel approachable, community-oriented, and environmentally conscious.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Food item entry with purchase date, storage type, and quantity",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "AI-based freshness score calculation for entered food items",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Recommendations to cook, store, or donate based on freshness score",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Connect users with nearby NGOs for food sharing/donation",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Waste reduction impact dashboard showing food saved and money saved",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Create a backend data model and actor to store food items with fields: item name, purchase date, storage type (fridge, freezer, pantry, counter), quantity, and unit. Expose functions to add, retrieve, update, and delete food items per user (identified by principal).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Implement AI-based freshness score calculation logic in the backend. Based on item name, purchase date, storage type, and typical shelf-life rules (hardcoded per food category), compute a freshness score (0–100) and a recommendation: 'Cook Now', 'Store Safely', or 'Donate/Discard'. Return these as part of the food item response.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Create a backend data store for nearby NGOs in Chennai. Seed at least 5 fictional NGO entries with name, area/locality in Chennai, contact info, and accepted food types. Expose a query function to list all NGOs.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Track waste reduction impact per user in the backend. When a user marks food as 'Donated' or 'Cooked' (acted upon), record the quantity and estimated monetary value saved (use a simple per-unit price lookup by food category). Expose a function to retrieve cumulative stats: total food items saved, total estimated money saved (in INR).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Smart Food Waste Prevention Assistant",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

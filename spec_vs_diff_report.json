@@ -1,0 +1,87 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-03-02T05:00:51.877Z",
+  "summary": "The diff implements a comprehensive Smart Food Waste Prevention Assistant with backend (Motoko actor) and frontend (React/TypeScript) components. Most requirements are implemented, but there are notable concerns: the build spec explicitly states 'No user authentication via Internet Identity (no login required for this build)' as a non-goal, yet the implementation includes full Internet Identity login flow. Additionally, some NGO contact entries use email instead of phone numbers, which conflicts with the tel: link requirement.",
+  "missing_requirements": [
+    {
+      "requirement": "NGO 'Contact' button must trigger a tel: link (phone call). The NGOConnectScreen conditionally renders mailto: links for email-based contacts instead of tel: links, and seeded NGO data uses email-format contactInfo.",
+      "reason": "REQ-7 AC states 'Tapping Contact initiates a phone call via tel: link', but the NGOConnectScreen.tsx explicitly checks if contactInfo contains '@' and uses mailto: href instead of tel: for those entries.",
+      "evidence": [
+        "frontend/src/components/NGOConnectScreen.tsx",
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Full Internet Identity authentication login screen with login/logout flow, identity management, and profile setup modal for first-time users.",
+      "reason": "The build spec explicitly lists 'User authentication via Internet Identity (no login required for this build)' as a non-goal. The diff includes LoginScreen, useInternetIdentity hook, InternetIdentityProvider, ProfileSetupModal, and authentication guards in App.tsx.",
+      "evidence": [
+        "frontend/src/components/LoginScreen.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/App.tsx",
+        "frontend/src/main.tsx"
+      ]
+    },
+    {
+      "description": "User profile system with name and email fields, stored per principal, with get/save profile backend functions and a profile setup modal UI.",
+      "reason": "The build request does not mention a user profile (name/email) feature. UserProfile type, getCallerUserProfile, getUserProfile, and saveCallerUserProfile functions were added to the backend and frontend without being requested.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "pricePerUnit field exposed as a user-input form field in the Add Food Item form.",
+      "reason": "REQ-4 states to use 'a simple per-unit price lookup by food category' (hardcoded lookup), not a user-provided price. The AddFoodItemForm.tsx includes a pricePerUnit input field passed to the backend, indicating user-supplied pricing rather than backend lookup.",
+      "evidence": [
+        "frontend/src/components/AddFoodItemForm.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "Inventory filter tabs (all/fresh/warn/critical) on the FoodInventoryDashboard.",
+      "reason": "REQ-6 describes listing food items with freshness bars and action buttons but does not specify filter or tab functionality to filter by freshness category.",
+      "evidence": [
+        "frontend/src/components/FoodInventoryDashboard.tsx",
+        "frontend-file-summaries.txt"
+      ]
+    },
+    {
+      "description": "Water saved metric displayed on the Waste Reduction Impact screen.",
+      "reason": "REQ-8 specifies CO2 equivalent avoided and meals equivalent as motivational environmental impact messages but does not mention a water saved metric.",
+      "evidence": [
+        "frontend/src/components/WasteReductionImpactScreen.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AddFoodItemForm.tsx",
+    "frontend/src/components/BottomNavigation.tsx",
+    "frontend/src/components/FoodInventoryDashboard.tsx",
+    "frontend/src/components/HeroBanner.tsx",
+    "frontend/src/components/LoginScreen.tsx",
+    "frontend/src/components/NGOConnectScreen.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/WasteReductionImpactScreen.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/screens/AddFoodItemScreen.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

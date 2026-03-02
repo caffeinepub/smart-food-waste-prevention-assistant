@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Earthy green primary */
+    --background: 0.97 0.012 120;
+    --foreground: 0.18 0.04 140;
+
+    --card: 0.99 0.005 100;
+    --card-foreground: 0.18 0.04 140;
+
+    --popover: 0.99 0.005 100;
+    --popover-foreground: 0.18 0.04 140;
+
+    /* Primary: deep forest green */
+    --primary: 0.42 0.12 145;
+    --primary-foreground: 0.98 0.005 100;
+
+    /* Secondary: warm sage */
+    --secondary: 0.88 0.04 130;
+    --secondary-foreground: 0.28 0.08 145;
+
+    --muted: 0.93 0.02 120;
+    --muted-foreground: 0.52 0.04 140;
+
+    /* Accent: warm amber */
+    --accent: 0.82 0.12 75;
+    --accent-foreground: 0.22 0.06 60;
+
+    --destructive: 0.58 0.22 25;
+    --destructive-foreground: 0.98 0.005 100;
+
+    --border: 0.88 0.025 130;
+    --input: 0.88 0.025 130;
+    --ring: 0.42 0.12 145;
+
+    /* Freshness colors */
+    --fresh-green: 0.62 0.18 145;
+    --warn-amber: 0.72 0.16 75;
+    --danger-red: 0.58 0.22 25;
+
+    /* Chart colors */
+    --chart-1: 0.52 0.16 145;
+    --chart-2: 0.72 0.16 75;
+    --chart-3: 0.58 0.22 25;
+    --chart-4: 0.62 0.14 200;
+    --chart-5: 0.68 0.18 55;
+
+    --sidebar: 0.95 0.02 130;
+    --sidebar-foreground: 0.18 0.04 140;
+    --sidebar-primary: 0.42 0.12 145;
+    --sidebar-primary-foreground: 0.98 0.005 100;
+    --sidebar-accent: 0.88 0.04 130;
+    --sidebar-accent-foreground: 0.28 0.08 145;
+    --sidebar-border: 0.88 0.025 130;
+    --sidebar-ring: 0.42 0.12 145;
+  }
+
+  .dark {
+    --background: 0.14 0.03 145;
+    --foreground: 0.94 0.02 120;
+
+    --card: 0.18 0.035 145;
+    --card-foreground: 0.94 0.02 120;
+
+    --popover: 0.20 0.035 145;
+    --popover-foreground: 0.94 0.02 120;
+
+    --primary: 0.62 0.16 145;
+    --primary-foreground: 0.12 0.03 145;
+
+    --secondary: 0.24 0.04 145;
+    --secondary-foreground: 0.88 0.03 120;
+
+    --muted: 0.22 0.03 145;
+    --muted-foreground: 0.62 0.04 130;
+
+    --accent: 0.72 0.14 75;
+    --accent-foreground: 0.14 0.04 60;
+
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.98 0.005 100;
+
+    --border: 1 0 0 / 10%;
+    --input: 1 0 0 / 15%;
+    --ring: 0.62 0.16 145;
+
+    --fresh-green: 0.68 0.2 145;
+    --warn-amber: 0.78 0.18 75;
+    --danger-red: 0.65 0.22 25;
+
+    --chart-1: 0.62 0.18 145;
+    --chart-2: 0.78 0.18 75;
+    --chart-3: 0.65 0.22 25;
+    --chart-4: 0.68 0.16 200;
+    --chart-5: 0.74 0.2 55;
+
+    --sidebar: 0.18 0.035 145;
+    --sidebar-foreground: 0.94 0.02 120;
+    --sidebar-primary: 0.62 0.16 145;
+    --sidebar-primary-foreground: 0.12 0.03 145;
+    --sidebar-accent: 0.24 0.04 145;
+    --sidebar-accent-foreground: 0.88 0.03 120;
+    --sidebar-border: 1 0 0 / 10%;
+    --sidebar-ring: 0.62 0.16 145;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html, body, #root {
+    height: 100%;
+  }
+}
+
+@layer utilities {
+  .freshness-bar-green {
+    background: oklch(0.62 0.18 145);
+  }
+  .freshness-bar-amber {
+    background: oklch(0.72 0.16 75);
+  }
+  .freshness-bar-red {
+    background: oklch(0.58 0.22 25);
+  }
+  .gradient-hero {
+    background: linear-gradient(135deg, oklch(0.38 0.12 145) 0%, oklch(0.52 0.14 155) 50%, oklch(0.62 0.12 75) 100%);
+  }
+  .gradient-card {
+    background: linear-gradient(145deg, oklch(0.99 0.005 100) 0%, oklch(0.96 0.015 130) 100%);
+  }
+  .leaf-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234a7c59' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+}
